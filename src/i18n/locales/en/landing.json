@@ -5,6 +5,7 @@
   },
     "heroSubTitle": "Smart booking for patients. Powerful management tools for doctors & clinics.",
     "heroButton" : "Join Now",
+    "heroHowItWorksButton": "How it works",
     "stats": {
       "doctors":{ "label": "Active doctors", "value": 50, "suffix": "+" },
     "patients":{ "label": "Happy patients", "value": 10, "suffix": "k+" },

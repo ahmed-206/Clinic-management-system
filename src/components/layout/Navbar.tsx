@@ -1,21 +1,22 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth/hooks/useAuth";
 import { HashLink } from "react-router-hash-link";
-import { LuCircleUser, LuMenu, LuX,  } from "react-icons/lu";
+import { LuCircleUser, LuMenu, LuX } from "react-icons/lu";
 import { Button } from "@/components/ui/Button";
 import { AnimatePresence, motion } from "framer-motion";
-import logo from '@/assets/heroImg/doctori2.png';
+import logo from "@/assets/heroImg/doctori.png";
 import { NotificationBell } from "@/components/ui/NotificationBell";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
+
 export const Navbar = () => {
-  const {t} = useTranslation("nav")
+  const { t } = useTranslation("nav");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const { logout, user, profile } = useAuth();
- 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const getDashboardPath = () => {
     if (profile?.role === "doctor") return "/doctor";
@@ -36,103 +37,103 @@ export const Navbar = () => {
     if (path === "/") return location.pathname === "/" && location.hash === "";
     return location.pathname + location.hash === path;
   };
+
   return (
-    <nav className="fixed w-full max-w-full  z-100 transition-all duration-300 bg-primary backdrop-blur-md ">
-      <div className="container mx-auto px-4 md:px-10 h-16 md:h-18 flex items-center justify-between">
+    <nav className="fixed inset-x-0 top-0 z-50 w-full border-b border-slate-200 bg-white text-slate-900 shadow-xs transition-all duration-300">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:h-20 md:px-10">
         {/* 1. Logo */}
         <div className="shrink-0">
-          <Link
-            to="/"
-          >
-            <img src={logo} height={124} width={124}/>
+          <Link to="/" className="flex items-center">
+            <img
+              src={logo}
+              alt="DOCTORI"
+              className="h-5 w-auto object-contain md:h-5"
+            />
           </Link>
         </div>
 
         {/* 2. Desktop Links */}
-      <div className="hidden md:flex items-center gap-1 bg-white/25 backdrop-blur-md border border-white/40 rounded-full  text-sm lg:text-base font-medium text-white">
+        <div className="hidden items-center gap-7 text-sm font-semibold md:flex lg:text-base">
           <Link
             to="/"
-            className={`px-5 py-2 rounded-full transition-all duration-200 ${
-              isActive("/") 
-                ? "bg-white/40 text-white shadow-sm font-semibold" 
-                : "hover:bg-white/20 text-white/80"
+            className={`transition-colors duration-200 ${
+              isActive("/")
+                ? "text-primary"
+                : "text-slate-700 hover:text-primary"
             }`}
           >
-            {t('home')}
+            {t("home")}
           </Link>
 
           <HashLink
             smooth
             to="/#features"
-            className={`px-5 py-2 rounded-full transition-all duration-200 ${
-              isActive("/#features") 
-                ? "bg-white/40 text-white shadow-sm font-semibold" 
-                : "hover:bg-white/20 text-white/80"
+            className={`transition-colors duration-200 ${
+              isActive("/#features")
+                ? "text-primary"
+                : "text-slate-700 hover:text-primary"
             }`}
           >
-            {t('features')}
+            {t("features")}
           </HashLink>
 
           <HashLink
             smooth
             to="/#how-it-works"
-            className={`px-5 py-2 rounded-full transition-all duration-200 ${
-              isActive("/#how-it-works") 
-                ? "bg-white/40 text-white shadow-sm font-semibold" 
-                : "hover:bg-white/20 text-white/80"
+            className={`transition-colors duration-200 ${
+              isActive("/#how-it-works")
+                ? "text-primary"
+                : "text-slate-700 hover:text-primary"
             }`}
           >
-            {t('howItWorks')}
+            {t("howItWorks")}
           </HashLink>
         </div>
 
         {/* 3. Actions */}
         <div className="flex items-center gap-2 md:gap-4">
           {user ? (
-            <div className="flex items-center">
-              
-              
+            <div className="flex items-center gap-2">
               <LanguageToggle />
-              
               <NotificationBell />
               <Link
                 to={getDashboardPath()}
-                className="p-2 mr-1 text-white hover:text-white hover:bg-secondary/30 rounded-full transition-all duration-400"
+                className="rounded-full p-2 text-heading transition-colors hover:bg-slate-100 hover:text-primary"
               >
                 <LuCircleUser size={22} />
               </Link>
               <Button
                 variant="danger"
                 onClick={handleLogout}
-                className="hidden sm:inline-flex px-4 py-2 text-xs md:text-sm font-bold"
+                className="hidden px-4 py-2 text-xs font-bold sm:inline-flex md:text-sm"
               >
-                {t('logout')}
+                {t("logout")}
               </Button>
             </div>
           ) : (
-            <div className="hidden md:flex items-center">
+            <div className="hidden items-center gap-4 md:flex">
               <LanguageToggle />
               <Link
-
                 to="/login"
-                className="text-md font-bold  duration-200 "
+                className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#00b5ba] lg:text-base"
               >
-                <Button variant="outline">
-                {t('login')}
-                </Button>
+                {t("login")}
               </Link>
-              <Link to="/signup" onClick={() => setIsMobileMenuOpen(false)}>
-                <Button variant="secondary" className="w-full text-primary">
-                  {t('signUp')}
-                </Button>
+              <Link
+                to="/signup"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="inline-flex items-center justify-center rounded-md bg-[#00b5ba] px-6 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#009ca1]"
+              >
+                {t("signUp")}
               </Link>
             </div>
           )}
 
           {/* 4. Mobile Menu Toggle */}
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-white hover:bg-white/8 rounded-lg transition-all duration-200"
+            className="rounded-lg p-2 text-slate-700 transition-colors hover:bg-slate-100 md:hidden"
             aria-label="Toggle Menu"
           >
             {isMobileMenuOpen ? <LuX size={22} /> : <LuMenu size={22} />}
@@ -144,54 +145,56 @@ export const Navbar = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, height: 0 }}
+            initial={{ opacity: 0, y: -8, height: 0 }}
             animate={{ opacity: 1, y: 0, height: "auto" }}
-            exit={{ opacity: 0, y: -10, height: 0 }}
-            className="md:hidden mt-3 bg-white/30 backdrop-blur-md border border-white/30 rounded-2xl shadow-xl px-6 py-5 space-y-2 overflow-hidden"
+            exit={{ opacity: 0, y: -8, height: 0 }}
+            className="overflow-hidden border-t border-slate-200 bg-white px-6 py-5 shadow-lg md:hidden"
           >
-            {[
-              { label: t('home'), to: "/", isHash: false },
-              { label: t('features'), to: "/#features", isHash: true },
-              { label: t('howItWorks'), to: "/#how-it-works", isHash: true },
-            ].map(({ label, to, isHash }) =>
-              isHash ? (
-                <HashLink
-                  key={label}
-                  smooth
-                  to={to}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-white text-sm font-medium py-2.5 border-b border-white/20 transition-colors duration-200"
-                >
-                  {label}
-                </HashLink>
-              ) : (
-                <Link
-                  key={label}
-                  to={to}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-white text-sm font-medium py-2.5 border-b border-white/20 transition-colors duration-200"
-                >
-                  {label}
-                </Link>
-              )
-            )}
+            <div className="space-y-2">
+              {[
+                { label: t("home"), to: "/", isHash: false },
+                { label: t("features"), to: "/#features", isHash: true },
+                { label: t("howItWorks"), to: "/#how-it-works", isHash: true },
+              ].map(({ label, to, isHash }) =>
+                isHash ? (
+                  <HashLink
+                    key={label}
+                    smooth
+                    to={to}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block border-b border-slate-100 py-2.5 text-sm font-semibold text-heading transition-colors hover:text-[#00b5ba]"
+                  >
+                    {label}
+                  </HashLink>
+                ) : (
+                  <Link
+                    key={label}
+                    to={to}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block border-b border-slate-100 py-2.5 text-sm font-semibold text-heading transition-colors hover:text-[#00b5ba]"
+                  >
+                    {label}
+                  </Link>
+                )
+              )}
+            </div>
 
-            <div className="pt-3 space-y-2">
+            <div className="mt-4 space-y-2.5">
               {!user ? (
                 <>
                   <Link
                     to="/login"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-center w-full py-2.5 text-sm font-medium text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xl transition-all duration-200"
+                    className="flex w-full items-center justify-center rounded-md border border-slate-200 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50"
                   >
-                    {t('login')}
+                    {t("login")}
                   </Link>
                   <Link
                     to="/signup"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center justify-center w-full py-2.5 text-sm font-bold text-gray-900 bg-white rounded-xl shadow-md transition-all duration-200"
+                    className="flex w-full items-center justify-center rounded-md bg-[#00b5ba] py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#009ca1]"
                   >
-                    {t('signUp')}
+                    {t("signUp")}
                   </Link>
                 </>
               ) : (
@@ -200,7 +203,7 @@ export const Navbar = () => {
                   onClick={handleLogout}
                   className="w-full py-2.5 text-sm font-medium"
                 >
-                  {t('logout')}
+                  {t("logout")}
                 </Button>
               )}
             </div>

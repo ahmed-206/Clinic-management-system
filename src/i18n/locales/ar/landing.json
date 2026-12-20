@@ -6,6 +6,7 @@
   },
   "heroSubTitle": ".حجز ذكي للمرضى. أدوات إدارة فعّالة للأطباء والعيادات",
   "heroButton" : "انضم آلان",
+  "heroHowItWorksButton": "كيف يعمل",
    "stats":{
     "doctors": { "label": "دكتور نشط", "value": 50, "suffix": "+" },
     "patients": { "label": "مرضى سعداء", "value": 10, "suffix": "ألف+" },
