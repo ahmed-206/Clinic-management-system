@@ -24,7 +24,7 @@ i18n
     detection: {
       // رتب مصادر اكتشاف اللغة
       order: ['localStorage', 'navigator'],
-      caches: ['localStorage'], // يحفظ اختيار المستخدم
+      caches: ['localStorage'], 
     },
   });
 

@@ -22,7 +22,7 @@ export const Hero = () => {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(0, 78, 84, 0.72) 0%, rgba(0, 145, 150, 0.66) 60%, rgba(0, 185, 190, 0.72) 100%)",
+            "linear-gradient(180deg, rgba(0, 78, 84, 0.72) 0%, rgba(0, 185, 190, 0.72) 100%)",
         }}
       />
 

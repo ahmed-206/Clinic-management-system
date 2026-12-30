@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion } from "framer-motion";
 import {
   LuCalendarCheck2,
   LuShield,
@@ -6,16 +6,17 @@ import {
   LuBellRing,
   LuFileText,
   LuUsers,
-} from 'react-icons/lu';
-import type { LandingKeys } from '@/i18n/types';
-import { useLandingT } from '@/hooks/useT';
+} from "react-icons/lu";
+import type { LandingKeys } from "@/i18n/types";
+import { useLandingT } from "@/hooks/useT";
 
 interface Feature {
   icon: React.ReactNode;
-  title: LandingKeys;  
-  desc: LandingKeys;   
+  title: LandingKeys;
+  desc: LandingKeys;
 }
-const features :  Feature[] = [
+
+const features: Feature[] = [
   {
     icon: <LuCalendarCheck2 size={20} />,
     title: "features.bookSelf.title",
@@ -50,65 +51,58 @@ const features :  Feature[] = [
 
 export const Features = () => {
   const tl = useLandingT();
+
   return (
-    <section id="features" className="relative max-w-7xl mx-auto px-4 md:px-6 py-16 md:py-24 overflow-hidden">
-
-      <div className="absolute inset-0 -z-10 pointer-events-none opacity-30">
-        <div className="absolute top-10 left-10 w-64 h-64 bg-primary/10 blur-[100px] rounded-full" />
-        <div className="absolute bottom-10 right-10 w-64 h-64 bg-blue-400/10 blur-[100px] rounded-full" />
-      </div>
-
-      <div className="text-center space-y-3 mb-14">
-     
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-2xl md:text-4xl font-bold text-heading"
-        >
-          {tl('features.featuresTitle')}
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="text-secondary/60 text-sm md:text-base max-w-lg mx-auto"
-        >
-          {tl('features.featuresSubTitle')}
-        </motion.p>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {features.map((f, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, y: 30 }}
+    <section
+      id="features"
+      className="mx-auto w-full max-w-full  py-12  md:py-20"
+    >
+      <div
+        className="relative overflow-hidden rounded-[28px] px-5 py-14 text-white shadow-xl sm:px-8 md:px-12 md:py-16"
+        style={{
+          background: "linear-gradient(180deg, #00CECE 0%, #005050 100%)",
+        }}
+      >
+        <div className="relative z-10 mb-12 space-y-3 text-center">
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ delay: i * 0.08, duration: 0.5 }}
-            whileHover={{ y: -6 }}
-            className="group relative p-6 bg-white border border-secondary/20 rounded-2xl hover:shadow-xl hover:shadow-primary/5 transition-all duration-500 flex flex-col gap-4"
+            transition={{ duration: 0.5 }}
+            className="text-2xl font-bold text-white drop-shadow-sm md:text-4xl"
           >
-          
+            {tl("features.featuresTitle")}
+          </motion.h2>
+        </div>
 
-            <div className="w-11 h-11 rounded-xl bg-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-500">
-              {f.icon}
-            </div>
+        <div className="relative z-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.5 }}
+              whileHover={{ y: -6 }}
+              className="group relative flex flex-col gap-4 rounded-2xl border border-white/25 bg-white/15 p-6 backdrop-blur-md transition-all duration-500 hover:border-white/45 hover:bg-white/25 hover:shadow-xl hover:shadow-[#004e54]/15"
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/20 text-white transition-colors duration-500 group-hover:bg-white group-hover:text-[#00979c]">
+                {f.icon}
+              </div>
 
-            <div>
-              <h3 className="text-base font-bold text-secondary mb-1.5 group-hover:text-primary transition-colors">
-                {tl(f.title)}
-              </h3>
-              <p className="text-xs text-neutral-500 leading-relaxed">
-                {tl(f.desc)}
-              </p>
-            </div>
+              <div>
+                <h3 className="mb-1.5 text-base font-bold text-white">
+                  {tl(f.title)}
+                </h3>
+                <p className="text-xs leading-relaxed text-white/85">
+                  {tl(f.desc)}
+                </p>
+              </div>
 
-            <div className="absolute bottom-0 left-6 right-6 h-[2px] bg-linear-to-r from-transparent via-primary to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
-          </motion.div>
-        ))}
+              <div className="absolute right-6 bottom-0 left-6 h-0.5 scale-x-0 bg-linear-to-r from-transparent via-white/80 to-transparent transition-transform duration-700 group-hover:scale-x-100" />
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

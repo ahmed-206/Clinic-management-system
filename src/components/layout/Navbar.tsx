@@ -59,7 +59,7 @@ export const Navbar = () => {
             className={`transition-colors duration-200 ${
               isActive("/")
                 ? "text-primary"
-                : "text-slate-700 hover:text-primary"
+                : "text-seondary hover:text-primary"
             }`}
           >
             {t("home")}
@@ -71,7 +71,7 @@ export const Navbar = () => {
             className={`transition-colors duration-200 ${
               isActive("/#features")
                 ? "text-primary"
-                : "text-slate-700 hover:text-primary"
+                : "text-seondary hover:text-primary"
             }`}
           >
             {t("features")}
@@ -83,11 +83,22 @@ export const Navbar = () => {
             className={`transition-colors duration-200 ${
               isActive("/#how-it-works")
                 ? "text-primary"
-                : "text-slate-700 hover:text-primary"
+                : "text-seondary hover:text-primary"
             }`}
           >
             {t("howItWorks")}
           </HashLink>
+          <Link
+            
+            to="/contactus"
+            className={`transition-colors duration-200 ${
+              isActive("/#contact-us")
+                ? "text-primary"
+                : "text-seondary hover:text-primary"
+            }`}
+          >
+            {t("contactus")}
+          </Link>
         </div>
 
         {/* 3. Actions */}
@@ -115,14 +126,14 @@ export const Navbar = () => {
               <LanguageToggle />
               <Link
                 to="/login"
-                className="text-sm font-semibold text-slate-700 transition-colors hover:text-[#00b5ba] lg:text-base"
+                className="text-sm font-semibold text-slate-700 transition-colors hover:text-primary lg:text-base"
               >
                 {t("login")}
               </Link>
               <Link
                 to="/signup"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="inline-flex items-center justify-center rounded-md bg-[#00b5ba] px-6 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#009ca1]"
+                className="inline-flex items-center justify-center rounded-md bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#009ca1]"
               >
                 {t("signUp")}
               </Link>
